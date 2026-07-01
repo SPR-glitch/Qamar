@@ -12,7 +12,11 @@ const links = [
 export function Navbar() {
   const { scrollY } = useScroll();
   const blur = useTransform(scrollY, [0, 200], [12, 28]);
-  const bg = useTransform(scrollY, [0, 200], ["rgba(24,17,46,0.2)", "rgba(24,17,46,0.55)"]);
+  const bg = useTransform(
+    scrollY,
+    [0, 200],
+    ["rgba(24,17,46,0.2)", "rgba(24,17,46,0.55)"],
+  );
   const [open, setOpen] = useState(false);
 
   return (
@@ -22,15 +26,28 @@ export function Navbar() {
       transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-full"
       style={{
-        backdropFilter: useTransform(blur, (v) => `blur(${v}px) saturate(160%)`) as unknown as string,
+        backdropFilter: useTransform(
+          blur,
+          (v) => `blur(${v}px) saturate(160%)`,
+        ) as unknown as string,
         background: bg,
         border: "1px solid rgba(255,255,255,0.08)",
         boxShadow: "0 12px 40px -12px rgba(0,0,0,0.6)",
       }}
     >
       <div className="flex items-center justify-between px-5 py-3 md:px-7">
-        <a href="#top" className="flex items-center gap-2 font-display text-lg tracking-wide">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="1.5">
+        <a
+          href="#top"
+          className="flex items-center gap-2 font-display text-lg tracking-wide"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#8B5CF6"
+            strokeWidth="1.5"
+          >
             <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
           </svg>
           <span>Qamar</span>
@@ -56,8 +73,12 @@ export function Navbar() {
           className="md:hidden flex h-9 w-9 items-center justify-center rounded-full glass"
         >
           <div className="flex flex-col gap-1">
-            <span className={`h-px w-4 bg-white transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
-            <span className={`h-px w-4 bg-white transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+            <span
+              className={`h-px w-4 bg-white transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`}
+            />
+            <span
+              className={`h-px w-4 bg-white transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+            />
           </div>
         </button>
       </div>

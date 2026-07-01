@@ -60,7 +60,8 @@ export function Cursor() {
         className="pointer-events-none fixed top-0 left-0 z-[90] h-10 w-10 rounded-full transition-[width,height,margin] duration-300"
         style={{
           border: "1px solid rgba(139, 92, 246, 0.5)",
-          boxShadow: "0 0 24px rgba(139,92,246,0.4), inset 0 0 12px rgba(139,92,246,0.2)",
+          boxShadow:
+            "0 0 24px rgba(139,92,246,0.4), inset 0 0 12px rgba(139,92,246,0.2)",
           mixBlendMode: "screen",
         }}
       />

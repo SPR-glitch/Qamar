@@ -8,7 +8,11 @@ export function Loader({ onDone }: { onDone: () => void }) {
     const t1 = setTimeout(() => setStage(1), 900);
     const t2 = setTimeout(() => setStage(2), 2200);
     const t3 = setTimeout(() => onDone(), 2900);
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
   }, [onDone]);
 
   return (
@@ -16,7 +20,10 @@ export function Loader({ onDone }: { onDone: () => void }) {
       {stage < 2 && (
         <motion.div
           className="fixed inset-0 z-[100] flex items-center justify-center"
-          style={{ background: "radial-gradient(ellipse at center, #18112E 0%, #050505 100%)" }}
+          style={{
+            background:
+              "radial-gradient(ellipse at center, #18112E 0%, #050505 100%)",
+          }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}

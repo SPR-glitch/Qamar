@@ -3,12 +3,25 @@ import type { ReactNode } from "react";
 
 const v: Variants = {
   hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 export function Reveal({
-  children, delay = 0, className = "", as: As = "div",
-}: { children: ReactNode; delay?: number; className?: string; as?: any }) {
+  children,
+  delay = 0,
+  className = "",
+  as: As = "div",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  as?: any;
+}) {
   const Component = motion(As);
   return (
     <Component
@@ -24,7 +37,15 @@ export function Reveal({
   );
 }
 
-export function SectionHeader({ eyebrow, title, kicker }: { eyebrow: string; title: string; kicker?: string }) {
+export function SectionHeader({
+  eyebrow,
+  title,
+  kicker,
+}: {
+  eyebrow: string;
+  title: string;
+  kicker?: string;
+}) {
   return (
     <div className="mb-16 md:mb-24">
       <Reveal>
@@ -40,7 +61,9 @@ export function SectionHeader({ eyebrow, title, kicker }: { eyebrow: string; tit
       </Reveal>
       {kicker && (
         <Reveal delay={0.2}>
-          <p className="mt-6 max-w-xl text-white/60 leading-relaxed">{kicker}</p>
+          <p className="mt-6 max-w-xl text-white/60 leading-relaxed">
+            {kicker}
+          </p>
         </Reveal>
       )}
     </div>

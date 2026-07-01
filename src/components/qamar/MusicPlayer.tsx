@@ -12,7 +12,9 @@ export function MusicPlayer() {
       a.pause();
       setPlaying(false);
     } else {
-      a.play().then(() => setPlaying(true)).catch(() => {});
+      a.play()
+        .then(() => setPlaying(true))
+        .catch(() => {});
     }
   };
 
@@ -32,20 +34,27 @@ export function MusicPlayer() {
           style={{ background: "linear-gradient(135deg, #8B5CF6, #6D28D9)" }}
         >
           {playing ? (
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
           ) : (
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7L8 5z" /></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+              <path d="M8 5v14l11-7L8 5z" />
+            </svg>
           )}
         </button>
         <div className="flex items-center gap-2">
           <div className="flex items-end gap-[2px] h-4">
-            {[0,1,2,3].map((i) => (
+            {[0, 1, 2, 3].map((i) => (
               <span
                 key={i}
                 className="w-[2px] bg-white/70 rounded-full"
                 style={{
-                  height: playing ? `${30 + (i*15)%70}%` : "20%",
-                  animation: playing ? `bar 1${i}00ms ease-in-out ${i*120}ms infinite alternate` : undefined,
+                  height: playing ? `${30 + ((i * 15) % 70)}%` : "20%",
+                  animation: playing
+                    ? `bar 1${i}00ms ease-in-out ${i * 120}ms infinite alternate`
+                    : undefined,
                 }}
               />
             ))}
@@ -59,12 +68,7 @@ export function MusicPlayer() {
             <p className="text-white/45 text-[10px] mt-1 leading-none">SONG</p>
           </div>
         </div>
-        <audio
-          ref={ref}
-          loop
-          preload="none"
-          src="/music/poison-tree.mp3"
-        />
+        <audio ref={ref} loop preload="none" src="/music/poison-tree.mp3" />
       </div>
       <style>{`
         @keyframes bar { from { height: 20%; } to { height: 90%; } }

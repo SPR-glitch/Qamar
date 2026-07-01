@@ -5,7 +5,14 @@ import { Loader } from "@/components/qamar/Loader";
 import { Cursor } from "@/components/qamar/Cursor";
 import { Navbar } from "@/components/qamar/Navbar";
 import { Hero } from "@/components/qamar/Hero";
-import { About, Education, Favorites, Gallery, Contact, Footer } from "@/components/qamar/Sections";
+import {
+  About,
+  Education,
+  Favorites,
+  Gallery,
+  Contact,
+  Footer,
+} from "@/components/qamar/Sections";
 import { MusicPlayer } from "@/components/qamar/MusicPlayer";
 import { BackToTop } from "@/components/qamar/BackToTop";
 
@@ -13,9 +20,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Qamar — A Little Corner of the Internet" },
-      { name: "description", content: "A handcrafted, cinematic personal website made just for Qamar." },
+      {
+        name: "description",
+        content:
+          "A handcrafted, cinematic personal website made just for Qamar.",
+      },
       { property: "og:title", content: "Qamar" },
-      { property: "og:description", content: "A handcrafted, cinematic personal website made just for Qamar." },
+      {
+        property: "og:description",
+        content:
+          "A handcrafted, cinematic personal website made just for Qamar.",
+      },
     ],
   }),
   component: Index,
